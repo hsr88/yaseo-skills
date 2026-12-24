@@ -1,0 +1,23 @@
+{
+  "lang": "en",
+  "ui": [
+    "Review first",
+    "Investigate",
+    "Data gap",
+    "Observation",
+    "Evidence",
+    "Recommended checks",
+    "No rule triggered for the supplied evidence. Verify coverage before drawing conclusions.",
+    "Results are limited to the supplied data. See report.json for all records.",
+    "Next step",
+    "Scope"
+  ],
+  "messages": {
+    "rate": "The CTR component accounts for more of the loss. Check the SERP, ranking mix and snippet for matching queries.",
+    "only": "One period has no row. Verify coverage before calling this a gain or loss."
+  },
+  "decision": "The query “boots” lost 55 clicks. At the old click-through rate, fewer impressions explain 10. The remaining 45 reflect a drop in CTR from 10% to 5%.",
+  "next_steps": [
+    "Compare the mobile search results for “boots” in Poland. Check the snippet and competing results before changing the page title."
+  ]
+}

@@ -1,51 +1,59 @@
+![yaSEO Skills · 10 SEO skills for Codex](docs/assets/yaseo-skills.webp)
+
+[**Polski**](README.pl.md) · [Installation guide](docs/INSTALL.md) · [Download ZIP](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-skills-v1.0.0.zip) · [What's new](CHANGELOG.md) · [Tests](https://github.com/hsr88/yaseo-skills/actions/workflows/checks.yml) · [yaSEO](https://yaseo.app/)
+
 # yaSEO Skills
 
-**10 free SEO skills for Codex** · [Polski](README.pl.md) · [yaSEO](https://yaseo.app/) · [Skills CLI](https://github.com/vercel-labs/skills) · [Free & Source-Available](LICENSE)
+Find out why a page lost clicks, which articles compete for the same query or what slows down a template. **Ten free skills for Codex** turn your data into an audit with evidence and next steps. Ask in your own language.
 
-Find out why a page lost clicks, test a slow template, or decide which articles to merge. Each skill ships with its own instructions, Python scripts, reference material and offline tests. Install the set or pick one.
+**[Free & Source-Available](LICENSE)** · Use the skills for paid client work. Selling the skills or charging for access requires written permission.
 
 ## Install in your project
 
-Open a terminal in your project. Use Node.js 22.20+ with npm and Git for the installer, and Python 3.10+ for the analysis scripts. The same command works in PowerShell, Bash and zsh.
+Choose **one** option. While the repository is private, sign in with a GitHub account that has access. You can try the first audit without connecting Google.
+
+### 1 · Let Codex do it
+
+Open your website's project in Codex. Copy this message into the chat.
+
+```text
+Install all 10 skills from https://github.com/hsr88/yaseo-skills
+in this project only. Check Git, Node.js, npm and Python first.
+Use the installation command in the repository README.
+Preserve my existing skills and stop before replacing local changes.
+Verify the 10 yaSEO folders in .agents/skills and their licenses.
+If GitHub needs authorization, tell me how to sign in without sharing a token.
+```
+
+### 2 · Use the terminal
+
+In your project folder, run this in PowerShell, Bash or zsh. You'll need Git, Node.js 22.20+ with npm, and Python 3.10+ for the audit scripts.
 
 ```sh
 npx skills add hsr88/yaseo-skills --agent codex --skill "*" --yes
 ```
 
-This targets Codex in the current project. Add `-g` to install for your user account instead. To review the selection before installing, omit `--yes`. If PowerShell blocks the npm script launcher, use `npx.cmd` in place of `npx`.
+[Install a single skill, pin a version or install for all projects](docs/INSTALL.md#installation-options)
 
-<details>
-<summary>Preview the list, install one skill, or use a local checkout</summary>
+### 3 · Install manually
 
-List available skills without installing.
+[Download the v1.0.0 ZIP](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-skills-v1.0.0.zip). Extract it and copy the ten `yaseo-*` folders into `.agents/skills/` inside your project. Keep each folder intact. [Step-by-step instructions](docs/INSTALL.md#manual-installation)
 
-```sh
-npx skills add hsr88/yaseo-skills --list
+## Try your first audit
+
+In Codex, type `$`, select `yaseo-gsc` and send the following request. If the skill is missing, reopen Codex in the same project.
+
+```text
+$yaseo-gsc Run an offline demo using only this skill's references/example.json.
+Explain the change in clicks for “boots”. Separate the effects of impressions
+and CTR, flag missing data and give me one thing to check next.
 ```
 
-Install Search Console only.
+**Expected result** · Clicks for “boots” fell from 100 to 45. Lower impressions account for 10 lost clicks at the old CTR. The drop in CTR from 10% to 5% accounts for the remaining 45. The data for “winter boots” covers only one period.
 
-```sh
-npx skills add hsr88/yaseo-skills --agent codex --skill yaseo-gsc --yes
-```
+[![Example of a Search Console audit showing 55 lost clicks and a missing comparison](docs/assets/gsc-en.png)](docs/demo/README.md)
 
-If you downloaded the repository, run this from a project next to the extracted `yaseo-skills` folder. Adjust the relative path as needed.
-
-```sh
-npx skills add ../yaseo-skills --agent codex --skill "*" --yes
-```
-
-</details>
-
-## Try it in Codex
-
-Type `$` to choose a skill. If the list stays empty after installation, restart Codex in the target project. The instructions are in English. Replies follow your language, with English as the fallback.
-
-> $yaseo-gsc Compare the last two complete 28-day periods for my site. Which landing pages lost the most clicks? Separate changes in impressions from changes in CTR. Give me the first three checks to run.
-
-> $yaseo-cwv Compare the two attached Lighthouse exports. Did mobile LCP improve? Flag any change in the test setup that weakens the comparison.
-
-> $yaseo-content Look for pages that answer the same question. Show the evidence for merging each pair and identify the pages that should stay separate.
+*Screenshot of the actual HTML report, using synthetic data and a sample analyst brief.* [Reproduce the example](docs/demo/README.md)
 
 ## Pick a skill
 
@@ -62,34 +70,15 @@ Type `$` to choose a skill. If the list stays empty after installation, restart 
 | [`yaseo-local`](skills/yaseo-local/SKILL.md) | Where do hours, addresses or contact details disagree across locations? |
 | [`yaseo-international`](skills/yaseo-international/SKILL.md) | Are language versions linked correctly through hreflang and canonicals? |
 
-## Run an offline example
+## Use your own data
 
-From a checkout of this repository, try the [synthetic Search Console dataset](skills/yaseo-gsc/references/example.json). No account or API key is needed. Use a fresh output folder for each run.
+Connect your authorized data sources in your agent or supply exports. Installation grants no access to Google accounts. Confirm the property and dates before an audit. Keep client files, credentials and reports outside Git.
 
-**PowerShell**
+- [Search Console inputs](skills/yaseo-gsc/references/guide.md) and [Analytics inputs](skills/yaseo-analytics/references/guide.md) cover exports and optional read-only adapters.
+- [Core Web Vitals](skills/yaseo-cwv/references/data.md) supports saved measurements and optional live checks. Use only approved public URLs for external lookups.
+- Reports include HTML, Markdown and JSON. English and Polish are built in. Other languages use the translation workflow in the corresponding guide.
 
-```powershell
-py -3 skills/yaseo-gsc/scripts/audit.py skills/yaseo-gsc/references/example.json --lang en --out reports/demo-en
-```
-
-**macOS or Linux**
-
-```sh
-python3 skills/yaseo-gsc/scripts/audit.py skills/yaseo-gsc/references/example.json --lang en --out reports/demo-en
-```
-
-Open `reports/demo-en/report.html`. The same folder contains Markdown and JSON. For the sample query **boots**, clicks fall from 100 to 45. At the old CTR, fewer impressions account for 10 of the 55 lost clicks. The remaining 45 reflect the lower CTR. Check the mix of results and snippets before assigning a cause.
-
-## Data and access
-
-- Installation grants no access to Google accounts. The agent can use an existing authorized connection or work with exports. Confirm the property, date range and filters. Keep client exports, credentials and reports outside version control.
-- The [Search Console](skills/yaseo-gsc/references/guide.md) and [GA4](skills/yaseo-analytics/references/guide.md) guides cover supported inputs and optional read-only adapters. The offline scripts use the Python standard library.
-- The [Core Web Vitals guide](skills/yaseo-cwv/references/data.md) covers local files, public Google lookups and an optional Playwright/Chromium probe for trusted local previews. Only submit approved public URLs to external services.
-- Each audit supports HTML, Markdown and JSON. English and Polish report text is built in. Other languages use the translation workflow in the corresponding guide.
-
-## Verify the bundle
-
-From the repository root, run `py -3 tools/check.py` on Windows or `python3 tools/check.py` on macOS and Linux. The offline check verifies the 11 license files, runs Python and Node tests and generates English and Polish reports for all ten skills in a temporary directory. Add `--installed "/path/to/project/.agents/skills"` to compare each installed file with this checkout.
+[More examples, troubleshooting and local tests](docs/INSTALL.md) · [Release history](CHANGELOG.md)
 
 ## License
 

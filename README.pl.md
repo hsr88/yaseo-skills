@@ -1,51 +1,61 @@
+![yaSEO Skills · 10 skilli SEO do Codexa](docs/assets/yaseo-skills.webp)
+
+[**English**](README.md) · [Instrukcja instalacji](docs/INSTALL.pl.md) · [Pobierz ZIP](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-skills-v1.0.0.zip) · [Co nowego](CHANGELOG.md) · [Testy](https://github.com/hsr88/yaseo-skills/actions/workflows/checks.yml) · [yaSEO](https://yaseo.app/)
+
 # yaSEO Skills
 
-**10 darmowych skilli SEO do Codexa** · [English](README.md) · [yaSEO](https://yaseo.app/) · [Instalator](https://github.com/vercel-labs/skills) · [Bezpłatne korzystanie i dostęp do źródeł](LICENSE)
+Sprawdź, skąd wziął się spadek kliknięć, które artykuły rywalizują o te same frazy i co spowalnia szablon. **10 darmowych skilli SEO do Codexa** pomaga przeanalizować dane i wybrać kolejne działania. Pisz w swoim języku.
 
-Sprawdź, skąd wziął się spadek kliknięć, co spowalnia szablon i które artykuły warto połączyć. Każdy skill ma własne instrukcje, skrypty w Pythonie, dokumentację i testy. Możesz zainstalować cały zestaw albo wybrać jeden skill.
+**[Bezpłatne korzystanie i dostęp do źródeł](LICENSE)** · Możesz robić płatne audyty dla klientów. Sprzedaż skilli lub pobieranie opłat za dostęp wymaga pisemnej zgody.
 
 ## Instalacja w projekcie
 
-Otwórz terminal w katalogu projektu. Do instalacji przygotuj Node.js 22.20 lub nowszy, npm oraz Git. Skrypty analityczne wymagają Pythona 3.10 lub nowszego. Polecenie jest takie samo w PowerShellu, Bashu i zsh.
+Wybierz **jeden** sposób. Dopóki repozytorium jest prywatne, zaloguj się na konto GitHub z dostępem do niego. Do przykładowego audytu nie potrzebujesz konta Google.
+
+### 1 · Zleć instalację Codexowi
+
+Otwórz projekt swojej strony w Codexie. Skopiuj tę wiadomość do czatu.
+
+```text
+Zainstaluj wszystkie 10 skilli z https://github.com/hsr88/yaseo-skills
+tylko w tym projekcie. Najpierw sprawdź Git, Node.js, npm i Pythona.
+Użyj komendy z README repozytorium. Zachowaj moje pozostałe skille.
+Zatrzymaj się przed nadpisaniem lokalnych zmian.
+Sprawdź obecność 10 katalogów yaSEO i ich licencji w .agents/skills.
+Jeśli brakuje dostępu do GitHuba, wskaż, gdzie się zalogować.
+Nie proś o wklejanie tokenów do czatu.
+```
+
+### 2 · Wklej komendę do terminala
+
+Otwórz PowerShell, Bash lub zsh w katalogu projektu. Instalator wymaga Gita i Node.js 22.20+ z npm. Do skryptów analitycznych potrzebujesz Pythona 3.10+.
 
 ```sh
 npx skills add hsr88/yaseo-skills --agent codex --skill "*" --yes
 ```
 
-Polecenie instaluje skille dla Codexa w bieżącym projekcie. Dodaj `-g`, jeśli chcesz z nich korzystać we wszystkich projektach swojego użytkownika. Pomiń `--yes`, żeby przejrzeć wybór przed instalacją. Jeśli PowerShell blokuje uruchamianie skryptów npm, wpisz `npx.cmd` zamiast `npx`.
+[Jak zainstalować jeden skill, wybraną wersję lub cały zestaw we wszystkich projektach](docs/INSTALL.pl.md#opcje-instalacji)
 
-<details>
-<summary>Podgląd listy, pojedynczy skill i instalacja z dysku</summary>
+### 3 · Skopiuj pliki ręcznie
 
-Wyświetl listę bez instalowania.
+[Pobierz ZIP z wersją 1.0.0](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-skills-v1.0.0.zip). Rozpakuj go i skopiuj 10 folderów `yaseo-*` do `.agents/skills/` w katalogu projektu. Zachowaj zawartość każdego folderu. [Instrukcja krok po kroku](docs/INSTALL.pl.md#instalacja-ręczna)
 
-```sh
-npx skills add hsr88/yaseo-skills --list
+## Twój pierwszy audyt
+
+Wpisz `$` w Codexie, wybierz `yaseo-gsc` i wyślij poniższą prośbę. Jeśli skilla nie widać, otwórz ponownie Codexa w tym samym projekcie.
+
+```text
+$yaseo-gsc Zrób audyt offline na pliku references/example.json dołączonym
+do tego skilla. Wyjaśnij zmianę liczby kliknięć dla frazy „boots”.
+Oddziel wpływ wyświetleń od CTR, wskaż braki w danych i zaproponuj
+jedną rzecz do sprawdzenia.
 ```
 
-Zainstaluj tylko Search Console.
+**Oczekiwany wynik** · Liczba kliknięć frazy „boots” spadła ze 100 do 45. Przy poprzednim CTR mniejsza liczba wyświetleń wyjaśnia 10 utraconych kliknięć. Pozostałe 45 wiąże się ze spadkiem CTR z 10% do 5%. Dla frazy „winter boots” mamy dane tylko z jednego okresu.
 
-```sh
-npx skills add hsr88/yaseo-skills --agent codex --skill yaseo-gsc --yes
-```
+[![Przykładowy audyt Search Console pokazujący utratę 55 kliknięć i brak danych do porównania](docs/assets/gsc-pl.png)](docs/demo/README.md)
 
-Jeśli katalog projektu i rozpakowany folder `yaseo-skills` leżą obok siebie, możesz skorzystać z lokalnej kopii. W razie potrzeby dostosuj ścieżkę.
-
-```sh
-npx skills add ../yaseo-skills --agent codex --skill "*" --yes
-```
-
-</details>
-
-## Pierwsze polecenie w Codexie
-
-Wpisz `$` i wybierz skill. Jeśli lista po instalacji pozostaje pusta, uruchom ponownie Codexa w docelowym projekcie. Instrukcje zapisano po angielsku. Codex odpowiada w języku Twojej wiadomości. Gdy nie może rozpoznać języka, używa angielskiego.
-
-> $yaseo-gsc Porównaj dwa ostatnie pełne okresy po 28 dni. Które strony straciły najwięcej kliknięć? Oddziel wpływ wyświetleń od CTR i wskaż trzy rzeczy do sprawdzenia.
-
-> $yaseo-cwv Porównaj dwa załączone raporty Lighthouse. Czy mobilny LCP się poprawił? Wskaż różnice w warunkach testu, które utrudniają porównanie.
-
-> $yaseo-content Znajdź artykuły, które odpowiadają na to samo pytanie. Uzasadnij każdą propozycję połączenia i wskaż strony, które warto zostawić osobno.
+*Zrzut rzeczywistego raportu HTML na fikcyjnych danych z przykładowym komentarzem analityka.* [Odtwórz ten przykład](docs/demo/README.md#polski)
 
 ## Wybierz skill
 
@@ -62,34 +72,15 @@ Wpisz `$` i wybierz skill. Jeśli lista po instalacji pozostaje pusta, uruchom p
 | [`yaseo-local`](skills/yaseo-local/SKILL.md) | Gdzie różnią się adresy, godziny otwarcia lub telefony oddziałów? |
 | [`yaseo-international`](skills/yaseo-international/SKILL.md) | Czy hreflang i adresy kanoniczne prawidłowo łączą wersje językowe? |
 
-## Wypróbuj bez konta Google
+## Jak użyć własnych danych
 
-W głównym katalogu pobranego repozytorium uruchom audyt na [fikcyjnych danych Search Console](skills/yaseo-gsc/references/example.json). Za każdym razem wybierz nowy folder wynikowy.
+Skorzystaj z połączeń dostępnych w Twoim środowisku lub przekaż eksporty danych. Sama instalacja nie daje dostępu do kont Google. Przed audytem sprawdź usługę i zakres dat. Zapisuj dane klientów, klucze i raporty poza repozytorium.
 
-**Windows PowerShell**
-
-```powershell
-py -3 skills/yaseo-gsc/scripts/audit.py skills/yaseo-gsc/references/example.json --lang pl --out reports/demo-pl
-```
-
-**macOS lub Linux**
-
-```sh
-python3 skills/yaseo-gsc/scripts/audit.py skills/yaseo-gsc/references/example.json --lang pl --out reports/demo-pl
-```
-
-Otwórz `reports/demo-pl/report.html`. W tym samym katalogu znajdziesz Markdown i JSON. W przykładzie fraza **boots** straciła 55 kliknięć, ze 100 do 45. Przy poprzednim CTR spadek wyświetleń tłumaczyłby 10 z nich. Pozostałe 45 wiąże się z niższym CTR. Przed wskazaniem przyczyny warto sprawdzić, jak zmieniły się wyniki wyszukiwania i wygląd opisu strony.
-
-## Dostęp do danych
-
-- Instalacja nie przyznaje dostępu do kont Google. Codex może użyć istniejącego, autoryzowanego połączenia lub danych z eksportu. Sprawdź usługę, daty i filtry. Trzymaj dane klientów, klucze i raporty poza repozytorium.
-- Instrukcje dla [Search Console](skills/yaseo-gsc/references/guide.md) i [GA4](skills/yaseo-analytics/references/guide.md) opisują format danych i opcjonalne skrypty do odczytu. Do analizy offline wystarcza standardowa biblioteka Pythona.
-- [Instrukcja Core Web Vitals](skills/yaseo-cwv/references/data.md) opisuje pliki lokalne, usługi Google i opcjonalny test lokalnej wersji strony przez Playwright i Chromium. Do zewnętrznych usług wysyłaj tylko zatwierdzone publiczne adresy.
+- Instrukcje dla [Search Console](skills/yaseo-gsc/references/guide.md) i [Analytics](skills/yaseo-analytics/references/guide.md) opisują format plików i opcjonalne skrypty do odczytu.
+- [Core Web Vitals](skills/yaseo-cwv/references/data.md) obsługuje zapisane pomiary i opcjonalne testy strony. Usługom zewnętrznym przekazuj tylko zatwierdzone publiczne adresy.
 - Audyty zapisują raporty HTML, Markdown i JSON. Skrypty mają wbudowaną obsługę angielskiego i polskiego. Dla innych języków agent korzysta z szablonów tłumaczeń opisanych w dokumentacji.
 
-## Sprawdź cały zestaw
-
-W głównym katalogu repozytorium uruchom `py -3 tools/check.py` w Windows albo `python3 tools/check.py` w macOS lub Linuksie. Skrypt sprawdza 11 kopii licencji, uruchamia testy Pythona i Node.js oraz generuje polskie i angielskie raporty dla wszystkich skilli w katalogu tymczasowym. Działa offline. Dodaj `--installed "ścieżka/do/projektu/.agents/skills"`, aby porównać pliki po instalacji z zawartością tego repozytorium.
+[Więcej przykładów, rozwiązywanie problemów i testy lokalne](docs/INSTALL.pl.md) · [Historia wydań](CHANGELOG.md)
 
 ## Licencja
 

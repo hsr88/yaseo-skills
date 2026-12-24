@@ -1,0 +1,23 @@
+{
+  "lang": "pl",
+  "ui": [
+    "Najpierw sprawdź",
+    "Do zbadania",
+    "Brak danych",
+    "Obserwacja",
+    "Dowody",
+    "Zalecane kontrole",
+    "Żadna reguła nie wykryła problemu w dostarczonych danych. Sprawdź zakres analizy.",
+    "Wnioski dotyczą dostarczonych danych. Pełne wyniki znajdziesz w report.json.",
+    "Następny krok",
+    "Zakres"
+  ],
+  "messages": {
+    "rate": "Większa część straty przypada na CTR. Sprawdź wyniki, pozycje i opis przy tych samych frazach.",
+    "only": "Wiersza brakuje w jednym okresie. Sprawdź kompletność przed oceną zmiany."
+  },
+  "decision": "Fraza „boots” straciła 55 kliknięć. Przy poprzednim CTR spadek wyświetleń wyjaśnia 10 z nich. Pozostałe 45 wiąże się ze spadkiem CTR z 10% do 5%.",
+  "next_steps": [
+    "Porównaj mobilne wyniki wyszukiwania w Polsce dla „boots”. Przed zmianą tytułu sprawdź opis strony i wyniki konkurencji."
+  ]
+}
