@@ -1,0 +1,14 @@
+interface:
+  display_name: yaSEO Analytics
+  short_description: Check GA4 acquisition, key events and GTM tracking
+  default_prompt: Use $yaseo-analytics to review my GA4 measurement and flag tracking
+    gaps before interpreting traffic in my language.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

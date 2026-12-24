@@ -1,0 +1,40 @@
+{
+  "property": "123456789",
+  "timezone": "Europe/Warsaw",
+  "before": [
+    "2026-09-01",
+    "2026-09-28"
+  ],
+  "after": [
+    "2026-09-29",
+    "2026-10-26"
+  ],
+  "definition_stable": true,
+  "rows": [
+    {
+      "period": "before",
+      "page": "/contact",
+      "channel": "Organic Search",
+      "sessions": 550,
+      "engaged": 370,
+      "events": 22
+    },
+    {
+      "period": "after",
+      "page": "/contact",
+      "channel": "Organic Search",
+      "sessions": 560,
+      "engaged": 390,
+      "events": 0
+    }
+  ],
+  "checks": [
+    {
+      "action": "form-test-1",
+      "event": "generate_lead",
+      "expected": 1,
+      "observed": 2,
+      "stage": "network"
+    }
+  ]
+}

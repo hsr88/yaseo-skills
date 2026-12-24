@@ -1,0 +1,48 @@
+{
+  "domain": "site.example",
+  "competitors": [
+    "rival.example",
+    "guide.example"
+  ],
+  "market": "US",
+  "language": "en",
+  "device": "mobile",
+  "date": "2026-10-25",
+  "source": "Fictional SERP sample",
+  "depth": 10,
+  "queries": [
+    {
+      "query": "summit trail",
+      "intent": "plan a hike",
+      "fit": "high",
+      "checked": true,
+      "candidate": "https://site.example/hill",
+      "results": [
+        {
+          "url": "https://guide.example/hike",
+          "rank": 1
+        },
+        {
+          "url": "https://rival.example/routes",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "query": "hill bus",
+      "intent": "bus schedule",
+      "fit": "medium",
+      "checked": true,
+      "results": [
+        {
+          "url": "https://site.example/bus",
+          "rank": 5
+        },
+        {
+          "url": "https://guide.example/bus",
+          "rank": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "start": "https://shop.example/",
+  "complete_links": true,
+  "pages": [
+    {
+      "url": "https://shop.example/",
+      "status": 200,
+      "links": [
+        "https://shop.example/old",
+        "https://shop.example/404"
+      ],
+      "target": true,
+      "title": "Store"
+    },
+    {
+      "url": "https://shop.example/old",
+      "status": 301,
+      "location": "https://shop.example/item"
+    },
+    {
+      "url": "https://shop.example/item",
+      "status": 200,
+      "target": true,
+      "links": [],
+      "canonical": [
+        "https://shop.example/item"
+      ],
+      "robots": "noindex",
+      "blocked": true,
+      "sitemap": true,
+      "text_chars": 0,
+      "rendered": {
+        "text_chars": 500
+      }
+    },
+    {
+      "url": "https://shop.example/404",
+      "status": 404
+    }
+  ]
+}

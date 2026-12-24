@@ -1,0 +1,14 @@
+interface:
+  display_name: yaSEO Content Audit
+  short_description: Prioritize updates and spot overlapping search intent
+  default_prompt: Use $yaseo-content to find content worth updating or combining and
+    explain how to verify each decision in my language.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

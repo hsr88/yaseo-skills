@@ -1,0 +1,64 @@
+{
+  "as_of": "2026-10-21",
+  "max_age_days": 30,
+  "required": [
+    "distance",
+    "parking"
+  ],
+  "pages": [
+    {
+      "id": "North",
+      "url": "https://guide.example/north",
+      "task": "walk North route",
+      "fields": {
+        "distance": 0,
+        "parking": "site A"
+      },
+      "source": "Park register North",
+      "verified": "2026-10-20",
+      "linked": true,
+      "useful": true,
+      "unique_value": "Route North parking data",
+      "slots": [
+        "North"
+      ],
+      "body": "Walk the North route to the hill, park near North entry and follow red markers."
+    },
+    {
+      "id": "South",
+      "url": "https://guide.example/south",
+      "task": "walk South route",
+      "fields": {
+        "distance": 2,
+        "parking": null
+      },
+      "source": "Park register South",
+      "verified": "2026-10-20",
+      "linked": true,
+      "useful": true,
+      "unique_value": "Route South parking data",
+      "slots": [
+        "South"
+      ],
+      "body": "Walk the South route to the hill, park near South entry and follow red markers."
+    },
+    {
+      "id": "Lake",
+      "url": "https://guide.example/lake",
+      "task": "walk Lake route",
+      "fields": {
+        "distance": 4,
+        "parking": "site A"
+      },
+      "source": "Park register Lake",
+      "verified": "2026-10-20",
+      "linked": true,
+      "useful": true,
+      "unique_value": "Route Lake parking data",
+      "slots": [
+        "Lake"
+      ],
+      "body": "The lakeside path starts at the marina. The boardwalk closes before high tide."
+    }
+  ]
+}

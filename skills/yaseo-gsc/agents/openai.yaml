@@ -1,0 +1,14 @@
+interface:
+  display_name: yaSEO Search Console
+  short_description: Identify lost clicks and CTR opportunities in your language
+  default_prompt: Use $yaseo-gsc to compare my Search Console data and explain the
+    biggest actionable change in my language.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

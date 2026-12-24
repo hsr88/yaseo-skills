@@ -1,0 +1,14 @@
+interface:
+  display_name: yaSEO AI Visibility
+  short_description: Measure AI mentions, citations and answer accuracy
+  default_prompt: Use $yaseo-aeo-geo to check which AI answers mention or cite my
+    site and show the evidence in my language.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

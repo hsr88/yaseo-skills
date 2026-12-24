@@ -1,0 +1,46 @@
+{
+  "before": [
+    "2026-09-01",
+    "2026-09-28"
+  ],
+  "after": [
+    "2026-09-29",
+    "2026-10-26"
+  ],
+  "pages": [
+    {
+      "url": "https://site.example/trail",
+      "intent": "plan a hike",
+      "before_clicks": 240,
+      "after_clicks": 112,
+      "key_events": 6,
+      "referring_domains": 3,
+      "queries": [
+        {
+          "query": "hill path",
+          "impressions": 100
+        },
+        {
+          "query": "summit trail",
+          "impressions": 70
+        }
+      ]
+    },
+    {
+      "url": "https://site.example/summit",
+      "intent": "plan a hike",
+      "before_clicks": 32,
+      "after_clicks": 80,
+      "queries": [
+        {
+          "query": "hill path",
+          "impressions": 80
+        },
+        {
+          "query": "summit trail",
+          "impressions": 60
+        }
+      ]
+    }
+  ]
+}

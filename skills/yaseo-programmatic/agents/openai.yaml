@@ -1,0 +1,14 @@
+interface:
+  display_name: yaSEO Programmatic SEO
+  short_description: Check page uniqueness and readiness before scaling
+  default_prompt: Use $yaseo-programmatic to check this programmatic SEO dataset and
+    recommend a pilot or a hold in my language.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

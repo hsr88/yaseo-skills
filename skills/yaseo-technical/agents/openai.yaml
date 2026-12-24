@@ -1,0 +1,14 @@
+interface:
+  display_name: yaSEO Technical SEO
+  short_description: Audit crawling, indexing, rendering and canonical signals
+  default_prompt: Use $yaseo-technical to check technical SEO and give me the most
+    important verifiable fixes in my language.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

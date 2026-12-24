@@ -1,0 +1,36 @@
+{
+  "property": "sc-domain:shop.example",
+  "before": [
+    "2026-09-01",
+    "2026-09-28"
+  ],
+  "after": [
+    "2026-09-29",
+    "2026-10-26"
+  ],
+  "dimension": "query",
+  "scope": "web / PL / mobile",
+  "rows": [
+    {
+      "key": "boots",
+      "period": "before",
+      "clicks": 100,
+      "impressions": 1000,
+      "position": 4
+    },
+    {
+      "key": "boots",
+      "period": "after",
+      "clicks": 45,
+      "impressions": 900,
+      "position": 4.2
+    },
+    {
+      "key": "winter boots",
+      "period": "after",
+      "clicks": 6,
+      "impressions": 350,
+      "position": 9
+    }
+  ]
+}

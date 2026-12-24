@@ -1,0 +1,14 @@
+interface:
+  display_name: yaSEO Competitor Gap
+  short_description: Find relevant search gaps against verified competitors
+  default_prompt: Use $yaseo-gap to rank competitor opportunities using comparable
+    search data in my language.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,62 @@
+{
+  "aliases": [
+    "Green Peak"
+  ],
+  "domains": [
+    "peak.example"
+  ],
+  "observations": [
+    {
+      "engine": "Demo",
+      "surface": "search",
+      "locale": "en",
+      "market": "GB",
+      "wave": "v1",
+      "prompt_id": "Q1",
+      "run_id": "s0",
+      "date": "2026-10-24",
+      "state": "answer",
+      "answer": "Green Peak offers a guide.",
+      "citations": [
+        "https://other.example/x"
+      ]
+    },
+    {
+      "engine": "Demo",
+      "surface": "search",
+      "locale": "en",
+      "market": "GB",
+      "wave": "v1",
+      "prompt_id": "Q1",
+      "run_id": "s1",
+      "date": "2026-10-24",
+      "state": "answer",
+      "answer": "See this hiking guide.",
+      "citations": [
+        "https://docs.peak.example/trails"
+      ]
+    },
+    {
+      "engine": "Demo",
+      "surface": "search",
+      "locale": "en",
+      "market": "GB",
+      "wave": "v1",
+      "prompt_id": "Q1",
+      "run_id": "s2",
+      "date": "2026-10-24",
+      "state": "no_answer"
+    },
+    {
+      "engine": "Demo",
+      "surface": "search",
+      "locale": "en",
+      "market": "GB",
+      "wave": "v1",
+      "prompt_id": "Q1",
+      "run_id": "s3",
+      "date": "2026-10-24",
+      "state": "error"
+    }
+  ]
+}

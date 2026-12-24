@@ -1,0 +1,44 @@
+{
+  "locations": [
+    {
+      "id": "branch-a",
+      "type": "service_area",
+      "areas": [
+        "Hilltown"
+      ],
+      "verified": {
+        "name": "Example Bikes",
+        "phone": "+1 202 555 0133",
+        "website": "https://bikes.example/"
+      },
+      "sources": [
+        {
+          "source": "GBP",
+          "name": "Example Bikes",
+          "phone": "+1 202 555 0144",
+          "website": "https://bikes.example/",
+          "address_visible": true,
+          "listing_id": "demo"
+        }
+      ],
+      "performance": {
+        "before": [
+          "2026-09-01",
+          "2026-09-28"
+        ],
+        "after": [
+          "2026-09-29",
+          "2026-10-26"
+        ],
+        "previous": {
+          "calls": 5,
+          "website_clicks": 0
+        },
+        "current": {
+          "calls": 3,
+          "website_clicks": 11
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+interface:
+  display_name: yaSEO Core Web Vitals
+  short_description: Audit LCP, INP and CLS in your language
+  default_prompt: Use $yaseo-cwv to audit this page and explain the first fix in my
+    language.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

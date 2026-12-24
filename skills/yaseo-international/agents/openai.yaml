@@ -1,0 +1,14 @@
+interface:
+  display_name: yaSEO International SEO
+  short_description: Audit hreflang, locale routing and localized canonicals
+  default_prompt: Use $yaseo-international to check my language versions for hreflang
+    and canonical issues in my language.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

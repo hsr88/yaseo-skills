@@ -1,0 +1,14 @@
+interface:
+  display_name: yaSEO Local SEO
+  short_description: Check business listings and local search performance
+  default_prompt: Use $yaseo-local to review my local search presence and prioritize
+    accurate profile corrections in my language.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

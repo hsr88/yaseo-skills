@@ -1,0 +1,39 @@
+{
+  "method": "html",
+  "pages": [
+    {
+      "url": "https://shop.example/pl/produkt",
+      "cluster": "item-1",
+      "locale": "pl-PL",
+      "status": 200,
+      "canonical": [
+        "https://shop.example/pl/produkt"
+      ],
+      "alternates": [
+        {
+          "lang": "pl-pl",
+          "href": "https://shop.example/pl/produkt"
+        },
+        {
+          "lang": "en-GB",
+          "href": "https://shop.example/en/product"
+        }
+      ]
+    },
+    {
+      "url": "https://shop.example/en/product",
+      "cluster": "item-1",
+      "locale": "en-GB",
+      "status": 200,
+      "canonical": [
+        "https://shop.example/en/product"
+      ],
+      "alternates": [
+        {
+          "lang": "en-GB",
+          "href": "https://shop.example/en/product"
+        }
+      ]
+    }
+  ]
+}
