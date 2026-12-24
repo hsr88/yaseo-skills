@@ -1,52 +1,59 @@
-![yaSEO Skills · 10 SEO skills for Codex](docs/assets/yaseo-skills.webp)
+![yaSEO Skills · 10 free SEO skills for Codex, Claude Code, Cursor and Claude.ai](docs/assets/yaseo-skills.webp)
 
-[**Polski**](README.pl.md) · [Installation guide](docs/INSTALL.md) · [Download ZIP](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-skills-v1.0.0.zip) · [What's new](CHANGELOG.md) · [Tests](https://github.com/hsr88/yaseo-skills/actions/workflows/checks.yml) · [yaSEO](https://yaseo.app/)
+[**Polski**](README.pl.md) · [Installation guide](docs/INSTALL.md) · [Claude.ai ZIPs](#pick-a-skill) · [Release v1.0.0](https://github.com/hsr88/yaseo-skills/releases/tag/v1.0.0) · [Tests](https://github.com/hsr88/yaseo-skills/actions/workflows/checks.yml) · [yaSEO](https://yaseo.app/)
 
 # yaSEO Skills
 
-Find out why a page lost clicks, which articles compete for the same query or what slows down a template. **Ten free skills for Codex** turn your data into an audit with evidence and next steps. Ask in your own language.
+**Ten free SEO skills for Codex, Claude Code, Cursor and Claude.ai.** Find out why a page lost clicks, which articles compete for the same query or what slows down a template. Ask in your own language. Try your first audit without connecting Google.
 
-**[Free & Source-Available](LICENSE)** · Use the skills for paid client work. Selling the skills or charging for access requires written permission.
+The [yaSEO license](LICENSE) allows paid client audits. Selling the skills or charging for access requires written permission.
 
 ## Install in your project
 
-Choose **one** option. While the repository is private, sign in with a GitHub account that has access. You can try the first audit without connecting Google.
+**Using Claude.ai in a browser?** Jump to [upload a ZIP](#upload-a-zip-to-claudeai). The other three apps can load skills from your project folder.
 
-### 1 · Let Codex do it
+While this repository is private, sign in with a GitHub account that has access. Open PowerShell, Bash or zsh in your project folder. Use Git, Node.js 22.20+ with npm, and Python 3.10+ for the audit scripts. Run **one** command. Back up local edits to existing yaSEO folders before reinstalling.
 
-Open your website's project in Codex. Copy this message into the chat.
-
-```text
-Install all 10 skills from https://github.com/hsr88/yaseo-skills
-in this project only. Check Git, Node.js, npm and Python first.
-Use the installation command in the repository README.
-Preserve my existing skills and stop before replacing local changes.
-Verify the 10 yaSEO folders in .agents/skills and their licenses.
-If GitHub needs authorization, tell me how to sign in without sharing a token.
-```
-
-### 2 · Use the terminal
-
-In your project folder, run this in PowerShell, Bash or zsh. You'll need Git, Node.js 22.20+ with npm, and Python 3.10+ for the audit scripts.
+### Codex
 
 ```sh
 npx skills add hsr88/yaseo-skills --agent codex --skill "*" --yes
 ```
 
-[Install a single skill, pin a version or install for all projects](docs/INSTALL.md#installation-options)
+### Claude Code
 
-### 3 · Install manually
+```sh
+npx skills add hsr88/yaseo-skills --agent claude-code --skill "*" --yes
+```
 
-[Download the v1.0.0 ZIP](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-skills-v1.0.0.zip). Extract it and copy the ten `yaseo-*` folders into `.agents/skills/` inside your project. Keep each folder intact. [Step-by-step instructions](docs/INSTALL.md#manual-installation)
+### Cursor
+
+```sh
+npx skills add hsr88/yaseo-skills --agent cursor --skill "*" --yes
+```
+
+### All three in the same project
+
+```sh
+npx skills add hsr88/yaseo-skills --agent codex claude-code cursor --skill "*" --yes
+```
+
+**Prefer to skip the terminal?** [Ask your agent to install the skills](docs/INSTALL.md#ask-your-agent) or [download the bundle](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-skills-v1.0.0.zip). Copy the extracted `yaseo-*` folders to `.agents/skills/` for Codex and Cursor or `.claude/skills/` for Claude Code. [Manual setup](docs/INSTALL.md#manual-installation) · [One skill or a specific release](docs/INSTALL.md#installation-options)
+
+## Upload a ZIP to Claude.ai
+
+1. Select **Get ZIP** next to one of the [ten skills](#pick-a-skill). For the demo, start with [yaseo-gsc.zip](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-gsc.zip).
+2. In [Claude.ai](https://claude.ai/plugins), select **Plugins → Add → Upload plugin**. If your sidebar shows **Customize**, use **Customize → Skills → + → Create skill → Upload a skill**.
+3. Upload the individual ZIP intact. Enable the skill and repeat for any others you want. [Settings and upload help](docs/INSTALL.md#claudeai)
 
 ## Try your first audit
 
-In Codex, type `$`, select `yaseo-gsc` and send the following request. If the skill is missing, reopen Codex in the same project.
+Start a new chat. Choose `$yaseo-gsc` in Codex, type `/yaseo-gsc` in Claude Code or search for `yaseo-gsc` after typing `/` in Cursor's Agent chat. In Claude.ai, enable the skill and send this request directly.
 
 ```text
-$yaseo-gsc Run an offline demo using only this skill's references/example.json.
-Explain the change in clicks for “boots”. Separate the effects of impressions
-and CTR, flag missing data and give me one thing to check next.
+Use yaseo-gsc with only the references/example.json bundled with the skill.
+Work offline. Explain the change in clicks for “boots”. Separate the effects
+of impressions and CTR, flag missing data and give me one thing to check next.
 ```
 
 **Expected result** · Clicks for “boots” fell from 100 to 45. Lower impressions account for 10 lost clicks at the old CTR. The drop in CTR from 10% to 5% accounts for the remaining 45. The data for “winter boots” covers only one period.
@@ -57,18 +64,18 @@ and CTR, flag missing data and give me one thing to check next.
 
 ## Pick a skill
 
-| Skill | Question it helps answer |
-| --- | --- |
-| [`yaseo-gsc`](skills/yaseo-gsc/SKILL.md) | Which queries and pages explain a loss of organic clicks? |
-| [`yaseo-analytics`](skills/yaseo-analytics/SKILL.md) | Did organic sessions or key events fall, and what tracking issues should I check? |
-| [`yaseo-technical`](skills/yaseo-technical/SKILL.md) | Do robots directives, canonicals or rendered pages send conflicting signals? |
-| [`yaseo-cwv`](skills/yaseo-cwv/SKILL.md) | What do field data and lab measurements tell me about LCP, INP and CLS? |
-| [`yaseo-content`](skills/yaseo-content/SKILL.md) | Which pages should I update, merge or leave alone? |
-| [`yaseo-aeo-geo`](skills/yaseo-aeo-geo/SKILL.md) | When do observed AI answers mention or cite my brand? |
-| [`yaseo-gap`](skills/yaseo-gap/SKILL.md) | Which topics do competitors cover that fit my audience? |
-| [`yaseo-programmatic`](skills/yaseo-programmatic/SKILL.md) | Which template or dataset issues should I fix before a large rollout? |
-| [`yaseo-local`](skills/yaseo-local/SKILL.md) | Where do hours, addresses or contact details disagree across locations? |
-| [`yaseo-international`](skills/yaseo-international/SKILL.md) | Are language versions linked correctly through hreflang and canonicals? |
+| Skill | Question it helps answer | Claude.ai |
+| --- | --- | --- |
+| [`yaseo-gsc`](skills/yaseo-gsc/SKILL.md) | Which queries and pages explain a loss of organic clicks? | [Get ZIP](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-gsc.zip) |
+| [`yaseo-analytics`](skills/yaseo-analytics/SKILL.md) | Did organic sessions or key events fall, and what tracking issues should I check? | [Get ZIP](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-analytics.zip) |
+| [`yaseo-technical`](skills/yaseo-technical/SKILL.md) | Do robots directives, canonicals or rendered pages send conflicting signals? | [Get ZIP](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-technical.zip) |
+| [`yaseo-cwv`](skills/yaseo-cwv/SKILL.md) | What do field data and lab measurements tell me about LCP, INP and CLS? | [Get ZIP](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-cwv.zip) |
+| [`yaseo-content`](skills/yaseo-content/SKILL.md) | Which pages should I update, merge or leave alone? | [Get ZIP](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-content.zip) |
+| [`yaseo-aeo-geo`](skills/yaseo-aeo-geo/SKILL.md) | When do observed AI answers mention or cite my brand? | [Get ZIP](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-aeo-geo.zip) |
+| [`yaseo-gap`](skills/yaseo-gap/SKILL.md) | Which topics do competitors cover that fit my audience? | [Get ZIP](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-gap.zip) |
+| [`yaseo-programmatic`](skills/yaseo-programmatic/SKILL.md) | Which template or dataset issues should I fix before a large rollout? | [Get ZIP](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-programmatic.zip) |
+| [`yaseo-local`](skills/yaseo-local/SKILL.md) | Where do hours, addresses or contact details disagree across locations? | [Get ZIP](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-local.zip) |
+| [`yaseo-international`](skills/yaseo-international/SKILL.md) | Are language versions linked correctly through hreflang and canonicals? | [Get ZIP](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-international.zip) |
 
 ## Use your own data
 

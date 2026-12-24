@@ -50,5 +50,5 @@ jobs:
           package-manager-cache: false
       - name: Run unit tests, check licenses and generate reports
         run: python -B tools/check.py
-      - name: Test full, single and manual installs in clean projects
+      - name: Test Codex, Claude Code, Cursor and all ten Claude.ai ZIPs
         run: python -B tools/test_install.py

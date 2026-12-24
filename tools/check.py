@@ -94,7 +94,7 @@ def smoke(folder, tmp, env):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--installed", type=Path, help="Also compare a project .agents/skills directory")
+    parser.add_argument("--installed", type=Path, help="Compare a .agents/skills or .claude/skills directory")
     args = parser.parse_args()
     require(sys.version_info >= (3, 10), "Use Python 3.10 or later.")
     require({p.parent.name for p in SKILLS.rglob("SKILL.md")} == set(NAMES)

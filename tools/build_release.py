@@ -1,4 +1,4 @@
-"""Build the manual installer from committed skill files only (Python 3.10+)."""
+"""Build the project bundle and one upload per Claude.ai skill (Python 3.10+)."""
 import argparse
 import hashlib
 from pathlib import Path, PurePosixPath
@@ -37,14 +37,7 @@ def tracked_files():
     return files
 
 
-def build(version, output):
-    require(re.fullmatch(r"v\d+\.\d+\.\d+", version), "Expected vMAJOR.MINOR.PATCH")
-    check_licenses()
-    files = tracked_files()
-    output.mkdir(parents=True, exist_ok=True)
-    archive = output / f"yaseo-skills-{version}.zip"
-    checksums = output / "SHA256SUMS.txt"
-    require(not archive.exists() and not checksums.exists(), "Use a fresh output directory")
+def write_zip(archive, files):
     # Fixed timestamps and stored entries keep the same bytes across platforms.
     with ZipFile(archive, "x", compression=ZIP_STORED) as target:
         for name, path in sorted(files.items()):
@@ -57,9 +50,28 @@ def build(version, output):
         for name, path in files.items():
             require(check.read(name) == path.read_bytes(), f"Changed package file {name}")
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    print(f"{archive.name} | {len(files)} files | SHA-256 {digest}")
+    return f"{digest}  {archive.name}\n"
+
+
+def build(version, output):
+    require(re.fullmatch(r"v\d+\.\d+\.\d+", version), "Expected vMAJOR.MINOR.PATCH")
+    check_licenses()
+    files = tracked_files()
+    output.mkdir(parents=True, exist_ok=True)
+    archive = output / f"yaseo-skills-{version}.zip"
+    checksums = output / "SHA256SUMS.txt"
+    individual = output / "SHA256SUMS-claude-ai.txt"
+    uploads = {name: output / f"{name}.zip" for name in sorted(NAMES)}
+    for path in (archive, checksums, individual, *uploads.values()):
+        require(not path.exists(), f"{path.name} already exists. Use a fresh output directory.")
+    # Keep the original bundle and checksum stable when adding release assets.
     with checksums.open("x", encoding="ascii", newline="\n") as out:
-        out.write(f"{digest}  {archive.name}\n")
-    print(f"{archive.name} | {len(files)} files | {len(NAMES)} skills | SHA-256 {digest}")
+        out.write(write_zip(archive, files))
+    with individual.open("x", encoding="ascii", newline="\n") as out:
+        for name, destination in uploads.items():
+            contents = {key: path for key, path in files.items() if key.startswith(f"{name}/")}
+            out.write(write_zip(destination, contents))
     return archive
 
 
