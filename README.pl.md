@@ -1,10 +1,10 @@
 ![yaSEO Skills · 10 darmowych skilli SEO do Codexa, Claude Code, Cursora i Claude.ai](docs/assets/yaseo-skills.webp)
 
-[**English**](README.md) · [Instalacja krok po kroku](docs/INSTALL.pl.md) · [ZIP-y do Claude.ai](#wybierz-skill) · [Wydanie v1.0.0](https://github.com/hsr88/yaseo-skills/releases/tag/v1.0.0) · [Testy](https://github.com/hsr88/yaseo-skills/actions/workflows/checks.yml) · [yaSEO](https://yaseo.app/)
+[**English**](README.md) · [Instalacja krok po kroku](docs/INSTALL.pl.md) · [ZIP-y do Claude.ai](#wybierz-skill) · [Wydanie v1.0.0](https://github.com/hsr88/yaseo-skills/releases/tag/v1.0.0) · [Testy](https://github.com/hsr88/yaseo-skills/actions/workflows/checks.yml) · [yaSEO](https://yaseo.app/pl)
 
-# yaSEO Skills
+# yaSEO · 10 darmowych skilli SEO do Codexa, Claude Code, Cursora i Claude.ai
 
-**10 bezpłatnych skilli SEO do Codexa, Claude Code, Cursora i Claude.ai.** Sprawdź, skąd wziął się spadek kliknięć, które artykuły rywalizują o te same frazy i co spowalnia stronę. Pisz w swoim języku. Pierwszy audyt zrobisz bez konta Google.
+Skąd się wzięło 55 utraconych kliknięć? Otwórz [przykładowy raport Search Console](docs/demo/README.md#polski) i powtórz analizę na dołączonych danych. Wszystkie skille pobierzesz bez konta yaSEO i bez logowania do GitHuba. Możesz pisać do agenta po polsku.
 
 [Licencja yaSEO](LICENSE) pozwala wykonywać płatne audyty dla klientów. Sprzedaż skilli lub pobieranie opłat za dostęp wymaga pisemnej zgody.
 
@@ -12,9 +12,11 @@
 
 **Korzystasz z Claude.ai w przeglądarce?** Przejdź do [importu ZIP](#import-zip-do-claudeai). Pozostałe aplikacje obsługują instalację w folderze projektu.
 
-Dopóki repo jest prywatne, użyj konta GitHub z dostępem. Otwórz PowerShell, Bash lub zsh w folderze projektu. Potrzebujesz Gita, Node.js 22.20+ z npm i Pythona 3.10+ do skryptów analitycznych. Wybierz **jedną** komendę. Przed ponowną instalacją zabezpiecz własne zmiany w folderach yaSEO.
+Otwórz PowerShell, Bash lub zsh w folderze projektu. Potrzebujesz Gita, Node.js 22.20+ z npm i Pythona 3.10+ do skryptów analitycznych. Wybierz **jedną** komendę. Przed ponowną instalacją zabezpiecz własne zmiany w folderach yaSEO.
 
 ### Codex
+
+[Porównaj adres kanoniczny przed wykonaniem JS i po nim](https://yaseo.app/pl/seo-skills-for-codex) · [Dwa przykładowe pliki HTML](docs/demo/codex/README.md)
 
 ```sh
 npx skills add hsr88/yaseo-skills --agent codex --skill "*" --yes
@@ -22,11 +24,15 @@ npx skills add hsr88/yaseo-skills --agent codex --skill "*" --yes
 
 ### Claude Code
 
+[Sprawdź parę odnośników hreflang przed scaleniem kodu](https://yaseo.app/pl/seo-skills-for-claude-code).
+
 ```sh
 npx skills add hsr88/yaseo-skills --agent claude-code --skill "*" --yes
 ```
 
 ### Cursor
+
+[Ustal, dlaczego przeglądarka późno wykrywa zdjęcie produktu](https://yaseo.app/pl/seo-skills-for-cursor).
 
 ```sh
 npx skills add hsr88/yaseo-skills --agent cursor --skill "*" --yes
@@ -41,6 +47,8 @@ npx skills add hsr88/yaseo-skills --agent codex claude-code cursor --skill "*" -
 **Bez terminala** · [Poproś agenta o instalację](docs/INSTALL.pl.md#instalacja-przez-agenta) albo [pobierz komplet](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-skills-v1.0.0.zip) i skopiuj rozpakowane foldery `yaseo-*` do `.agents/skills/` dla Codexa i Cursora lub `.claude/skills/` dla Claude Code. [Instrukcja ręczna](docs/INSTALL.pl.md#instalacja-ręczna) · [Jeden skill lub konkretne wydanie](docs/INSTALL.pl.md#opcje-instalacji)
 
 ## Import ZIP do Claude.ai
+
+[Wybierz ZIP i wyjaśnij spadek kliknięć w Search Console](https://yaseo.app/pl/seo-skills-for-claude).
 
 1. W [tabeli skilli](#wybierz-skill) kliknij **Pobierz ZIP** przy wybranym skillu. Na początek polecamy [yaseo-gsc.zip](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-gsc.zip).
 2. W [Claude.ai](https://claude.ai/plugins) wybierz **Plugins → Add → Upload plugin**. Jeśli widzisz starsze menu, wybierz **Customize → Skills → + → Create skill → Upload a skill**.
@@ -64,6 +72,8 @@ jedną rzecz do sprawdzenia.
 *Zrzut rzeczywistego raportu HTML na fikcyjnych danych z przykładowym komentarzem analityka.* [Odtwórz ten przykład](docs/demo/README.md#polski)
 
 ## Wybierz skill
+
+[Porównaj skille, dane wejściowe i raporty](https://yaseo.app/pl/skills).
 
 | Skill | Przykładowe pytanie | Claude.ai |
 | --- | --- | --- |
@@ -90,7 +100,7 @@ Skorzystaj z połączeń dostępnych w Twoim środowisku lub przekaż eksporty d
 
 ## Licencja
 
-[yaSEO Community License 1.0](LICENSE) · Copyright © 2026 Krystian Welcel · [yaSEO.app](https://yaseo.app/)
+[yaSEO Community License 1.0](LICENSE) · Copyright © 2026 Krystian Welcel · [yaSEO.app](https://yaseo.app/pl)
 
 | Co chcesz zrobić | Warunki |
 | --- | --- |

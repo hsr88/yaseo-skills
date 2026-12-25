@@ -4,7 +4,7 @@
 
 Wybierz [Codex, Claude Code lub Cursor](#instalacja-w-projekcie) albo [Claude.ai w przeglądarce](#claudeai). Pierwszy audyt działa na dołączonym przykładzie. Do własnych danych potrzebujesz połączenia z odpowiednią usługą w wybranej aplikacji lub eksportu danych.
 
-**Dostęp do repozytorium** · Dopóki jest prywatne, pobieranie wymaga konta GitHub, które może otworzyć [projekt](https://github.com/hsr88/yaseo-skills). Jeśli dostęp działa tylko w przeglądarce, skorzystaj z [instalacji ręcznej](#instalacja-ręczna). Nie wklejaj tokenów do czatu ani poleceń.
+[Repozytorium](https://github.com/hsr88/yaseo-skills) jest publiczne. Pobieranie nie wymaga konta yaSEO ani logowania do GitHuba. Możesz też wybrać [instalację ręczną](#instalacja-ręczna). Nie wklejaj tokenów do czatu ani poleceń.
 
 ## Instalacja w projekcie
 
@@ -29,7 +29,7 @@ Wybierz z README komendę dla bieżącej aplikacji. Jeśli nie wiesz,
 czy używam Codexa, Claude Code czy Cursora, zapytaj mnie.
 Zachowaj inne skille. Zatrzymaj się przed nadpisaniem lokalnych zmian.
 Sprawdź, czy wszystkie 10 folderów yaSEO zawiera SKILL.md i LICENSE.
-Jeśli brakuje dostępu do GitHuba, wskaż, gdzie się zalogować.
+Jeśli pobranie się nie uda, podaj błąd i wskaż instalację ręczną.
 Nie proś o wklejanie tokenów do czatu.
 ```
 
@@ -47,7 +47,7 @@ npm --version
 git --version
 ```
 
-Gdy nie udaje się pobrać prywatnego repozytorium, wpisz `git ls-remote https://github.com/hsr88/yaseo-skills.git HEAD`. Jeśli zobaczysz identyfikator commitu, Git ma dostęp do repozytorium. Jeśli masz [GitHub CLI](https://cli.github.com/), sprawdź konto przez `gh auth status` i w razie potrzeby zaloguj się przez `gh auth login --web`. Użyj tego samego środowiska, w którym pracuje agent.
+Jeśli pobieranie się nie uda, w tym samym terminalu uruchom `git ls-remote https://github.com/hsr88/yaseo-skills.git HEAD`. Identyfikator commitu potwierdza, że Git widzi publiczne repozytorium.
 
 ## Opcje instalacji
 
@@ -114,7 +114,7 @@ Z tej opcji możesz skorzystać bez Gita i Node.js. Do uruchomienia skryptów au
 
 ## Claude.ai
 
-Ta metoda działa w przeglądarce bez terminala. Archiwum zawiera jeden folder skilla. Każdy skill wgrywasz osobno. Plików z prywatnego projektu używaj tylko na koncie, na które możesz je przesłać.
+Ta metoda działa w przeglądarce bez terminala. Archiwum zawiera jeden folder skilla. Każdy skill wgrywasz osobno. [Lista ZIP-ów i przykładowy raport](https://yaseo.app/pl/seo-skills-for-claude#skills).
 
 1. W **Settings → Capabilities** włącz **Create and edit files** lub **Code execution and file creation**, zależnie od wersji interfejsu. Na koncie firmowym dostęp do skilli i wykonywania kodu może wymagać zgody administratora.
 2. Otwórz [listę 10 skilli](../README.pl.md#wybierz-skill) i kliknij **Pobierz ZIP** przy wybranym wierszu. Do przykładu użyj [yaseo-gsc.zip](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-gsc.zip). Pozostaw plik spakowany.
@@ -140,7 +140,7 @@ Oczekuj **spadku kliknięć ze 100 do 45**, zmiany **CTR z 10% do 5%** oraz info
 | Problem | Co sprawdzić |
 | --- | --- |
 | Brak `npx` lub PowerShell blokuje `npx.ps1` | Sprawdź Node.js i npm. Na Windowsie spróbuj `npx.cmd` zamiast `npx`. |
-| GitHub zwraca 404 lub błąd logowania | Sprawdź dostęp w przeglądarce i terminalu. Gdy działa tylko przeglądarka, wybierz instalację z ZIP-a. |
+| GitHub zwraca 404 lub błąd logowania | Sprawdź adres repozytorium i nazwę pliku w [wydaniu](https://github.com/hsr88/yaseo-skills/releases/tag/v1.0.0). Jeśli Git nie ma dostępu do sieci, pobierz ZIP przez przeglądarkę. |
 | Aplikacja nie widzi skilla | Porównaj ścieżkę z tabelą, sprawdź plik `SKILL.md` i ponownie otwórz projekt. W Claude.ai sprawdź, czy skill jest włączony. |
 | Skill pojawia się dwa razy | Sprawdź, czy masz kopię lokalną i globalną. Przed usunięciem duplikatu zachowaj własne zmiany. |
 | Brakuje danych GSC lub GA4 | Podłącz odpowiednią usługę osobno albo użyj eksportu. Przykład działa offline. |

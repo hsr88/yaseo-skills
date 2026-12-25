@@ -21,6 +21,9 @@ def test_docs():
                  *sorted((ROOT / "docs").rglob("*.md"))]:
         body = path.read_text(encoding="utf-8")
         if path.name in ("README.md", "README.pl.md") and path.parent == ROOT:
+            prefix = "https://yaseo.app" + ("/pl" if path.name == "README.pl.md" else "")
+            for platform in ("codex", "claude-code", "cursor", "claude"):
+                require(f"({prefix}/seo-skills-for-{platform})" in body, f"Missing {platform} guide in {path}")
             for name in NAMES:
                 require(f"/releases/download/v1.0.0/{name}.zip)" in body, f"Missing {name} link in {path}")
             for agent in AGENTS:
@@ -34,6 +37,27 @@ def test_docs():
         asset = ROOT / "docs" / "assets" / f"gsc-{lang}.png"
         require(asset.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"), f"Invalid screenshot {asset}")
     require((ROOT / "docs/assets/yaseo-skills.webp").read_bytes()[8:12] == b"WEBP", "Invalid banner")
+
+
+def test_codex_example(tmp, env):
+    sample = ROOT / "docs/demo/codex"
+    scripts = SKILLS / "yaseo-technical/scripts"
+    url = "https://shop.example/mugs/blue"
+    snapshot = tmp / "snapshot.json"
+    subprocess.run(PYTHON + [scripts / "extract.py", "--url", url,
+                             "--html", sample / "source.html", "--rendered", sample / "rendered.html",
+                             "--out", snapshot], check=True, env=env)
+    page = json.loads(snapshot.read_text(encoding="utf-8"))
+    require(page["canonical"] == ["https://shop.example/mugs"] and page["rendered"]["canonical"] == [url],
+            "Product example must show a category canonical changing to the product")
+    data = tmp / "product.json"
+    data.write_text(json.dumps({"start": url, "pages": [dict(page, status=200)]}), encoding="utf-8")
+    target = tmp / "product-report"
+    subprocess.run(PYTHON + [scripts / "audit.py", data, "--out", target, "--lang", "en"],
+                   check=True, env=env, stdout=subprocess.DEVNULL)
+    report = json.loads((target / "report.json").read_text(encoding="utf-8"))
+    require(any(row["code"] == "js_canonical" for row in report["findings"]),
+            "Sample must flag the changed canonical")
 
 
 def test_demo(folder, out, env):
@@ -115,6 +139,7 @@ def main():
         tmp = Path(temp)
         env.update(CODEX_HOME=str(tmp / "codex"), CLAUDE_CONFIG_DIR=str(tmp / "claude"),
                    XDG_CONFIG_HOME=str(tmp / "config"))
+        test_codex_example(tmp, env)
         archive = build("v1.0.0", tmp / "release")
         checksum = (archive.parent / "SHA256SUMS.txt").read_text(encoding="ascii").split()[0]
         require(checksum == hashlib.sha256(archive.read_bytes()).hexdigest(), "Checksum mismatch")

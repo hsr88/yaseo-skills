@@ -4,7 +4,7 @@
 
 Choose [Codex, Claude Code or Cursor](#project-setup) or [Claude.ai in a browser](#claudeai). The first audit uses bundled sample data. To use your own data, authorize a connection in your chosen app or provide an export.
 
-**Repository access** · While the repo is private, use a GitHub account that can open [the project](https://github.com/hsr88/yaseo-skills). If only your browser has access, try [manual installation](#manual-installation). Never paste access tokens into a chat or a command.
+The [repository](https://github.com/hsr88/yaseo-skills) is public. Download the skills without a yaSEO account or GitHub sign-in. You can also use [manual installation](#manual-installation). Never paste access tokens into a chat or a command.
 
 ## Project setup
 
@@ -29,7 +29,7 @@ Use the command in the README for my current app. If you cannot
 tell whether I use Codex, Claude Code or Cursor, ask me first.
 Preserve existing skills and stop before replacing local changes.
 Check all 10 yaSEO folders for SKILL.md and LICENSE.
-If GitHub needs authorization, show me how to sign in without sharing tokens.
+If the download fails, show the error and the manual setup option. Do not request tokens.
 ```
 
 ## Terminal setup
@@ -46,7 +46,7 @@ npm --version
 git --version
 ```
 
-If a private clone fails, run `git ls-remote https://github.com/hsr88/yaseo-skills.git HEAD`. A commit ID means Git can read the repository. With [GitHub CLI](https://cli.github.com/) you can check your account with `gh auth status` and sign in through `gh auth login --web`. Use the same terminal environment as your agent.
+If the download fails, run `git ls-remote https://github.com/hsr88/yaseo-skills.git HEAD` in the same terminal. A commit ID confirms that Git can read the public repository.
 
 ## Installation options
 
@@ -113,7 +113,7 @@ This method works without Node.js or Git. Local audit scripts still need Python 
 
 ## Claude.ai
 
-Use your browser without opening a terminal. Each archive contains one skill folder. Upload each separately. Use an account authorized to receive the files from this private project.
+Use your browser without opening a terminal. Each archive contains one skill folder. Upload each separately. [Browse the ZIPs and try a sample report](https://yaseo.app/seo-skills-for-claude#skills).
 
 1. In **Settings → Capabilities**, enable **Create and edit files** or **Code execution and file creation**, depending on your layout. A workspace admin may need to allow skills and code execution.
 2. Open the [ten-skill table](../README.md#pick-a-skill). Select **Get ZIP** on the row you want. For the demo, download [yaseo-gsc.zip](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-gsc.zip). Keep the ZIP intact.
@@ -139,7 +139,7 @@ Look for **100 → 45 clicks**, **10% → 5% CTR**, and a missing comparison for
 | Symptom | Next step |
 | --- | --- |
 | `npx` is missing or PowerShell blocks `npx.ps1` | Check Node.js and npm. Try `npx.cmd` instead of `npx` on Windows. |
-| GitHub returns 404 or an authentication error | Verify repository access in the browser and the terminal. The ZIP is an alternative if only the browser is signed in. |
+| GitHub returns 404 or an authentication error | Check the repository URL and the exact filename on the [release page](https://github.com/hsr88/yaseo-skills/releases/tag/v1.0.0). If Git cannot reach the network, download the ZIP in a browser. |
 | An app cannot find a skill | Check its project folder in the app table above. Verify `SKILL.md` and reopen the project. In Claude.ai check the uploaded skill is enabled. |
 | A skill appears twice | Check for both project and global copies. Back up local edits before removing any duplicate. |
 | No Search Console or GA4 results | Authorize the correct property separately or provide an export. The demo needs no connection. |

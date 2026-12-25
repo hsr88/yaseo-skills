@@ -1,10 +1,10 @@
 ![yaSEO Skills · 10 free SEO skills for Codex, Claude Code, Cursor and Claude.ai](docs/assets/yaseo-skills.webp)
 
-[**Polski**](README.pl.md) · [Installation guide](docs/INSTALL.md) · [Claude.ai ZIPs](#pick-a-skill) · [Release v1.0.0](https://github.com/hsr88/yaseo-skills/releases/tag/v1.0.0) · [Tests](https://github.com/hsr88/yaseo-skills/actions/workflows/checks.yml) · [yaSEO](https://yaseo.app/)
+[**Polski**](README.pl.md) · [Installation guide](docs/INSTALL.md) · [Claude.ai ZIPs](#pick-a-skill) · [Release v1.0.0](https://github.com/hsr88/yaseo-skills/releases/tag/v1.0.0) · [Tests](https://github.com/hsr88/yaseo-skills/actions/workflows/checks.yml) · [yaSEO](https://yaseo.app)
 
-# yaSEO Skills
+# yaSEO · 10 Free SEO Skills for Codex, Claude Code, Cursor and Claude.ai
 
-**Ten free SEO skills for Codex, Claude Code, Cursor and Claude.ai.** Find out why a page lost clicks, which articles compete for the same query or what slows down a template. Ask in your own language. Try your first audit without connecting Google.
+Where did 55 search clicks go? Open the [sample Search Console report](docs/demo/README.md#english) and reproduce it with the included data. Download any skill without a yaSEO account or GitHub sign-in. Ask your agent in your own language.
 
 The [yaSEO license](LICENSE) allows paid client audits. Selling the skills or charging for access requires written permission.
 
@@ -12,9 +12,11 @@ The [yaSEO license](LICENSE) allows paid client audits. Selling the skills or ch
 
 **Using Claude.ai in a browser?** Jump to [upload a ZIP](#upload-a-zip-to-claudeai). The other three apps can load skills from your project folder.
 
-While this repository is private, sign in with a GitHub account that has access. Open PowerShell, Bash or zsh in your project folder. Use Git, Node.js 22.20+ with npm, and Python 3.10+ for the audit scripts. Run **one** command. Back up local edits to existing yaSEO folders before reinstalling.
+Open PowerShell, Bash or zsh in your project folder. Use Git, Node.js 22.20+ with npm, and Python 3.10+ for the audit scripts. Run **one** command. Back up local edits to existing yaSEO folders before reinstalling.
 
 ### Codex
+
+[Compare a product canonical before and after JavaScript runs](https://yaseo.app/seo-skills-for-codex) · [Two sample HTML files](docs/demo/codex/README.md)
 
 ```sh
 npx skills add hsr88/yaseo-skills --agent codex --skill "*" --yes
@@ -22,11 +24,15 @@ npx skills add hsr88/yaseo-skills --agent codex --skill "*" --yes
 
 ### Claude Code
 
+[Check both sides of a hreflang pair in a pull request](https://yaseo.app/seo-skills-for-claude-code).
+
 ```sh
 npx skills add hsr88/yaseo-skills --agent claude-code --skill "*" --yes
 ```
 
 ### Cursor
+
+[Trace a late LCP image to the component that renders it](https://yaseo.app/seo-skills-for-cursor).
 
 ```sh
 npx skills add hsr88/yaseo-skills --agent cursor --skill "*" --yes
@@ -41,6 +47,8 @@ npx skills add hsr88/yaseo-skills --agent codex claude-code cursor --skill "*" -
 **Prefer to skip the terminal?** [Ask your agent to install the skills](docs/INSTALL.md#ask-your-agent) or [download the bundle](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-skills-v1.0.0.zip). Copy the extracted `yaseo-*` folders to `.agents/skills/` for Codex and Cursor or `.claude/skills/` for Claude Code. [Manual setup](docs/INSTALL.md#manual-installation) · [One skill or a specific release](docs/INSTALL.md#installation-options)
 
 ## Upload a ZIP to Claude.ai
+
+[Pick a ZIP and explain a drop in Search Console clicks](https://yaseo.app/seo-skills-for-claude).
 
 1. Select **Get ZIP** next to one of the [ten skills](#pick-a-skill). For the demo, start with [yaseo-gsc.zip](https://github.com/hsr88/yaseo-skills/releases/download/v1.0.0/yaseo-gsc.zip).
 2. In [Claude.ai](https://claude.ai/plugins), select **Plugins → Add → Upload plugin**. If your sidebar shows **Customize**, use **Customize → Skills → + → Create skill → Upload a skill**.
@@ -63,6 +71,8 @@ of impressions and CTR, flag missing data and give me one thing to check next.
 *Screenshot of the actual HTML report, using synthetic data and a sample analyst brief.* [Reproduce the example](docs/demo/README.md)
 
 ## Pick a skill
+
+[Compare all 10 skills, data sources and sample reports](https://yaseo.app/skills).
 
 | Skill | Question it helps answer | Claude.ai |
 | --- | --- | --- |
