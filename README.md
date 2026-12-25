@@ -4,6 +4,8 @@
 
 # yaSEO · 10 Free SEO Skills for Codex, Claude Code, Cursor and Claude.ai
 
+[![Skill installs on skills.sh](https://skills.sh/b/hsr88/yaseo-skills)](https://skills.sh/hsr88/yaseo-skills)
+
 Where did 55 search clicks go? Open the [sample Search Console report](docs/demo/README.md#english) and reproduce it with the included data. Download any skill without a yaSEO account or GitHub sign-in. Ask your agent in your own language.
 
 The [yaSEO license](LICENSE) allows paid client audits. Selling the skills or charging for access requires written permission.

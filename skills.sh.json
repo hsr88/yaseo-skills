@@ -1,0 +1,39 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Search performance",
+      "description": "Find pages losing clicks in Search Console and check whether visits and key events fell in GA4.",
+      "skills": [
+        "yaseo-gsc",
+        "yaseo-analytics"
+      ]
+    },
+    {
+      "title": "Technical SEO",
+      "description": "Check why a page was excluded from search, compare HTML before and after rendering, or trace an LCP regression.",
+      "skills": [
+        "yaseo-technical",
+        "yaseo-cwv"
+      ]
+    },
+    {
+      "title": "Content and AI visibility",
+      "description": "Decide which pages to refresh, compare topics with competitors and check citations in AI answers.",
+      "skills": [
+        "yaseo-content",
+        "yaseo-gap",
+        "yaseo-aeo-geo"
+      ]
+    },
+    {
+      "title": "Local, international and programmatic SEO",
+      "description": "Review local listings, check hreflang across languages and test page templates before a wider rollout.",
+      "skills": [
+        "yaseo-local",
+        "yaseo-international",
+        "yaseo-programmatic"
+      ]
+    }
+  ]
+}
